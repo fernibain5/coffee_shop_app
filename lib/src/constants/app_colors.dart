@@ -43,6 +43,12 @@ class AppColor {
   static const greyText = Color(0xFF959595);
   static const greyText2 = Color(0xFF898989);
 
+  // Staff (desktop POS) palette — light orange primary with a dark espresso
+  // secondary for strong contrast, and a warm cream background.
+  static const coffeeOrange = Color(0xFFF4A662);
+  static const coffeeEspresso = Color(0xFF3B2314);
+  static const coffeeCream = Color(0xFFFFF3E4);
+
   static const List<List<Color>> gradientColors = [
     [Color(0xFF0093E9), Color(0xFF80D0C7)],
     [Color(0xFFFFD446), Color(0xFFF7CE68)],
@@ -66,4 +72,22 @@ const appColorScheme = ColorScheme(
   tertiary: AppColor.pompelno,
   onTertiary: Colors.white,
   surfaceTint: AppColor.offWhite,
+);
+
+/// Color scheme for the staff (desktop POS) side of the app: a light,
+/// coffee-shop-appropriate orange as the primary color, with a dark
+/// espresso secondary chosen for strong contrast against it.
+const staffColorScheme = ColorScheme(
+  brightness: Brightness.light,
+  primary: AppColor.coffeeOrange,
+  onPrimary: AppColor.coffeeEspresso,
+  secondary: AppColor.coffeeEspresso,
+  onSecondary: AppColor.coffeeCream,
+  error: AppColor.redColor,
+  onError: Colors.white,
+  surface: AppColor.coffeeCream,
+  onSurface: AppColor.coffeeEspresso,
+  tertiary: AppColor.coffeeOrange,
+  onTertiary: AppColor.coffeeEspresso,
+  surfaceTint: AppColor.coffeeCream,
 );

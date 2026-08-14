@@ -3,4 +3,5 @@ class SharedPreferencesKeys {
 
   static const authToken = 'authToken';
   static const staffAuthToken = 'staffAuthToken';
+  static const deviceMode = 'deviceMode';
 }
