@@ -74,6 +74,7 @@ class CartPanel extends ConsumerWidget {
                   text: 'Place Order',
                   isSizedFullWidth: true,
                   isLoading: submission.isLoading,
+                  backgroundColor: AppColor.coffeeOrange,
                   foregroundColor: AppColor.coffeeEspresso,
                   onPressed: cart.isEmpty || submission.isLoading
                       ? null

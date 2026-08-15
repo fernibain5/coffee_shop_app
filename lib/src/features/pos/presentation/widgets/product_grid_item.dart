@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:coffee_shop_app/src/constants/app_sizes.dart';
 import 'package:coffee_shop_app/src/features/catalog/domain/catalog_models.dart';
 import 'package:coffee_shop_app/src/features/pos/application/cart_controller.dart';
-import 'package:coffee_shop_app/src/features/pos/presentation/widgets/modifier_selection_sheet.dart';
+import 'package:coffee_shop_app/src/features/pos/domain/modifier_selection_result.dart';
+import 'package:coffee_shop_app/src/routing/app_router.dart';
 import 'package:coffee_shop_app/src/utils/currency_utils.dart';
 
 class ProductGridItem extends ConsumerWidget {
@@ -17,10 +19,9 @@ class ProductGridItem extends ConsumerWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () async {
-          final result = await showModalBottomSheet<ModifierSelectionResult>(
-            context: context,
-            isScrollControlled: true,
-            builder: (_) => ModifierSelectionSheet(productId: product.id),
+          final result = await context.pushNamed<ModifierSelectionResult>(
+            AppRoute.productCustomization.name,
+            pathParameters: {'productId': product.id},
           );
           if (result != null) {
             ref.read(cartControllerProvider.notifier).addItem(

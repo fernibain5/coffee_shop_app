@@ -11,6 +11,7 @@ import 'package:coffee_shop_app/src/features/auth/presentation/register_screen.d
 import 'package:coffee_shop_app/src/features/catalog/presentation/catalog_screen.dart';
 import 'package:coffee_shop_app/src/features/orders/presentation/orders_screen.dart';
 import 'package:coffee_shop_app/src/features/pos/presentation/pos_screen.dart';
+import 'package:coffee_shop_app/src/features/pos/presentation/product_customization_screen.dart';
 import 'package:coffee_shop_app/src/features/queue/presentation/queue_screen.dart';
 import 'package:coffee_shop_app/src/features/staff_auth/application/staff_auth_service.dart';
 import 'package:coffee_shop_app/src/features/staff_auth/presentation/staff_login_screen.dart';
@@ -50,6 +51,7 @@ enum AppRoute {
   // Staff routes
   staffLogin,
   pos,
+  productCustomization,
   queue,
   staffHistory,
   staffSettings,
@@ -191,6 +193,14 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: '/pos/product/:productId',
+        name: AppRoute.productCustomization.name,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => ProductCustomizationScreen(
+          productId: state.pathParameters['productId']!,
+        ),
       ),
     ],
     errorBuilder: (context, state) => const NotFoundScreen(),
